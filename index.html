@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Why 60fps Feels Different: An Interactive Explorable</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="badge">Interactive Explorable</div>
+      <h1>Why 60fps feels totally different on a phone vs a console</h1>
+      <p class="subtitle">
+        And how refresh rates, frame pacing, motion blur, and touch latency trick your eyes and brain.
+        Don't just read it — drag, tap, and play with every experiment below.
+      </p>
+      <div class="hero-pills">
+        <a href="#lab-1">1. Eye Trick</a>
+        <a href="#lab-2">2. FPS Race</a>
+        <a href="#lab-3">3. Frame Pacing</a>
+        <a href="#lab-4">4. Motion Blur</a>
+        <a href="#lab-5">5. Touch Latency</a>
+      </div>
+    </header>
+
+    <!-- LAB 1: Persistence of Vision / Flipbook Trick -->
+    <section id="lab-1" class="card">
+      <div class="step-label">Experiment 1 • How Your Brain Tricks You</div>
+      <h2>The Flipbook Illusion (1 FPS to 120 FPS)</h2>
+      <p>
+        Screens never show real movement — they just flash still pictures really fast.
+        Drag the slider slowly upward and notice the exact moment separate drawings melt into smooth motion.
+      </p>
+
+      <div class="canvas-wrap">
+        <canvas id="flipbookCanvas" width="760" height="190"></canvas>
+      </div>
+
+      <div class="controls">
+        <label class="control-block">
+          <span>Playback Speed: <strong id="flipbookFpsLabel">6 FPS</strong> (<span id="flipbookMsLabel">166.7 ms</span> per frame)</span>
+          <input id="flipbookFpsSlider" type="range" min="1" max="120" value="6" />
+        </label>
+        <div class="quick-btns">
+          <button type="button" class="pill-btn" data-flip="2">2 FPS (Slideshow)</button>
+          <button type="button" class="pill-btn" data-flip="12">12 FPS (Anime)</button>
+          <button type="button" class="pill-btn" data-flip="24">24 FPS (Movies)</button>
+          <button type="button" class="pill-btn" data-flip="60">60 FPS (Smooth)</button>
+          <button type="button" class="pill-btn" data-flip="120">120 FPS (Silky)</button>
+        </div>
+      </div>
+
+      <div id="flipbookInsight" class="insight-box">
+        At <strong>6 FPS</strong>, your brain easily spots every individual snapshot like a slow flipbook.
+      </div>
+    </section>
+
+    <!-- LAB 2: Side-by-Side FPS Race -->
+    <section id="lab-2" class="card">
+      <div class="step-label">Experiment 2 • Seeing Refresh Rates</div>
+      <h2>30 FPS vs 60 FPS vs 120 FPS — Side by Side</h2>
+      <p>
+        All three balls travel at the <strong>exact same speed</strong> across the screen.
+        The only difference is how many times per second each lane updates its picture.
+        Try hitting <strong>Slow-Mo (0.25x)</strong> or <strong>Freeze Frame</strong> to inspect the gap between jumps!
+      </p>
+
+      <div class="canvas-wrap">
+        <canvas id="raceCanvas" width="760" height="270"></canvas>
+      </div>
+
+      <div class="controls row-controls">
+        <div class="control-block">
+          <span>Motion Speed: <strong id="raceSpeedLabel">Normal (1.0x)</strong></span>
+          <input id="raceSpeedSlider" type="range" min="0.25" max="2.5" step="0.25" value="1" />
+        </div>
+        <div class="btn-group">
+          <button type="button" id="racePauseBtn" class="action-btn">Freeze Frame</button>
+          <button type="button" id="raceTrailsBtn" class="action-btn secondary">Ghost Trails: ON</button>
+        </div>
+      </div>
+
+      <div class="insight-box">
+        <strong>Notice the ghost trails:</strong> Higher FPS puts each frame closer to the previous one, so your eyes track one smooth object instead of jumping across gaps.
+        <span class="mini-note">(Note: if your own screen is 60Hz, the 120 FPS lane is physically capped by your display — just like a phone's screen limits a game.)</span>
+      </div>
+    </section>
+
+    <!-- LAB 3: Frame Pacing (Why steady 30 beats stuttery 60) -->
+    <section id="lab-3" class="card">
+      <div class="step-label">Experiment 3 • The Hidden Console Secret</div>
+      <h2>Steady 30 FPS vs Stuttery 60 FPS (Frame Pacing)</h2>
+      <p>
+        Why can a <strong>30fps console game</strong> feel surprisingly smoother than a <strong>60fps phone game</strong>?
+        Because of <strong>frame pacing</strong> — how evenly spaced the frames arrive.
+        A steady <code>33.3ms</code> beat feels predictable; a phone jumping between <code>16.7ms</code> and <code>50ms</code> (thermal throttling) feels choppy!
+      </p>
+
+      <div class="canvas-wrap">
+        <canvas id="pacingCanvas" width="760" height="240"></canvas>
+      </div>
+
+      <div class="controls row-controls">
+        <div class="btn-group">
+          <button type="button" id="pacingJitterBtn" class="action-btn">Phone Stutter: ON</button>
+          <button type="button" id="pacingSpikeBtn" class="action-btn secondary">Trigger Thermal Spike</button>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-title">Top Lane (Console Locked 30)</div>
+          <div class="stat-value" id="consolePacingStat">33.3 ms steady</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-title">Bottom Lane (Phone Unlocked 60)</div>
+          <div class="stat-value" id="phonePacingStat">16.7 – 48 ms uneven</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAB 4: Motion Blur & Sample-and-Hold OLED -->
+    <section id="lab-4" class="card">
+      <div class="step-label">Experiment 4 • Optics & Displays</div>
+      <h2>Why Fast OLED Phones Need Blur (or Higher Hz)</h2>
+      <p>
+        Console games are played on a TV across the room, often with <strong>per-object motion blur</strong>.
+        Phone screens use crisp, super-fast OLED pixels held close to your face — with zero blur, your eye tracks smoothly while each static frame gets briefly "stuck" on your retina.
+      </p>
+
+      <div class="canvas-wrap">
+        <canvas id="blurCanvas" width="760" height="200"></canvas>
+      </div>
+
+      <div class="controls row-controls">
+        <label class="control-block">
+          <span>Motion Blur Strength: <strong id="blurStrengthLabel">0% (Crisp OLED)</strong></span>
+          <input id="blurSlider" type="range" min="0" max="100" value="0" />
+        </label>
+        <div class="quick-btns">
+          <button type="button" class="pill-btn" data-blur-fps="30" id="blurFps30Btn">30 FPS</button>
+          <button type="button" class="pill-btn active" data-blur-fps="60" id="blurFps60Btn">60 FPS</button>
+        </div>
+      </div>
+
+      <div id="blurInsight" class="insight-box">
+        At <strong>0% blur</strong>, fast motion shows sharp double/ghost edges. Try raising blur to <strong>50–70%</strong> on 30 FPS — suddenly it feels closer to a movie or console game!
+      </div>
+    </section>
+
+    <!-- LAB 5: Direct Touch vs Controller Distance (Latency Playground) -->
+    <section id="lab-5" class="card">
+      <div class="step-label">Experiment 5 • Feel It With Your Own Hand</div>
+      <h2>Why Touching Glass Exposes Latency</h2>
+      <p>
+        On a console, you push a thumbstick across the room and your brain forgives small delays.
+        On a phone, your <strong>finger literally touches the glass</strong> — any lag between your finger and the glowing dot immediately breaks the illusion that the UI is physically stuck to your skin.
+        Drag or tap inside the box below and switch between delay modes!
+      </p>
+
+      <div class="controls row-controls">
+        <div class="quick-btns" id="latencyButtons">
+          <button type="button" class="pill-btn active" data-lat="0">120Hz Phone (~0 ms extra)</button>
+          <button type="button" class="pill-btn" data-lat="55">60Hz Feel (~55 ms lag)</button>
+          <button type="button" class="pill-btn" data-lat="120">Heavy Console TV (~120 ms lag)</button>
+        </div>
+      </div>
+
+      <div class="canvas-wrap touch-wrap">
+        <canvas id="latencyCanvas" width="760" height="230"></canvas>
+      </div>
+
+      <div id="latencyInsight" class="insight-box">
+        Drag your finger or mouse inside the dark box above. The <strong>white ring</strong> is your real hand; the <strong>glowing dot</strong> is what the screen shows you.
+      </div>
+    </section>
+
+    <section class="card summary-card">
+      <h2>The 30-Second Takeaway</h2>
+      <div class="takeaway-grid">
+        <div class="takeaway-item">
+          <span class="num">01</span>
+          <h3>Distance &amp; Screen Size</h3>
+          <p>Phones are 30cm from your eyes, so jitter and pixel jumps look much bigger than on a TV across the living room.</p>
+        </div>
+        <div class="takeaway-item">
+          <span class="num">02</span>
+          <h3>Direct Touch Physics</h3>
+          <p>Your finger expects the screen to move instantly like paper. A 60ms delay feels way worse on touch than on a controller.</p>
+        </div>
+        <div class="takeaway-item">
+          <span class="num">03</span>
+          <h3>Pacing Beats Peak FPS</h3>
+          <p>Even 30 FPS feels playable when every frame hits on a steady beat with smart motion blur. Random stutters ruin even 60 FPS.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Built as an interactive explorable for the <strong>Hack Club Hour of AI Explorables Challenge</strong> • Pure HTML, CSS &amp; JavaScript Canvas (zero external assets).
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
